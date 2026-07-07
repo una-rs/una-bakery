@@ -17,8 +17,7 @@ const PAGE_BITS: u8 = CODEPOINT_BITS - INDEX_BITS - LEAF_BITS;
 const LEAF_BITS: u8 = 3;
 
 // Total number of pages.
-const PAGES_TOTAL: u32 =
-    (LAST_DECOMPOSITION_CODEPOINT + CODEPOINTS_IN_PAGE - 1) / CODEPOINTS_IN_PAGE;
+const PAGES_TOTAL: u32 = LAST_DECOMPOSITION_CODEPOINT.div_ceil(CODEPOINTS_IN_PAGE);
 // Number of leaf blocks per page.
 const LEAFS_IN_PAGE: u32 = 1 << PAGE_BITS;
 // Number of code points per page.
@@ -55,7 +54,7 @@ impl BakedDecompositions {
         let source = EncodedData::encode(
             0,
             CODEPOINTS_IN_PAGE * PAGES_TOTAL - 1,
-            &dec_map,
+            dec_map,
             &ucd.compressed_ccc,
             ucd.quick_checks.composing(norm_type),
             &ctable,
@@ -113,7 +112,7 @@ fn bake_base_table(source: &EncodedData) -> Result<(Vec<u32>, Vec<u16>), TableEr
             true => index.extend_from_slice(page.as_slice()),
             false => match contains_block(&page, &index.as_slice()[PAGES_OFFSET as usize..]) {
                 Some(existing_index) => {
-                    index[page_idx as usize] = PAGES_OFFSET as u16 + existing_index as u16;
+                    index[page_idx as usize] = PAGES_OFFSET + existing_index as u16;
                 }
                 None => {
                     index[page_idx as usize] = index.len() as u16;
@@ -147,7 +146,7 @@ fn get_leaf_from_source(leaf_idx: u32, source: &EncodedData) -> [u32; CODEPOINTS
 /// Bakes expansion data into the main table.
 fn bake_expansions_into_data(
     data: &mut Vec<u32>,
-    index: &Vec<u16>,
+    index: &[u16],
     source: &EncodedData,
     table_type: TableType,
 ) {
@@ -230,7 +229,7 @@ fn contains_block<T: PartialEq>(block: &[T], data: &[T]) -> Option<usize> {
         return None;
     }
 
-    for i in 0..(data.len() / block.len() as usize) {
+    for i in 0..(data.len() / block.len()) {
         let existing = &data[i * block.len()..(i + 1) * block.len()];
 
         if block == existing {

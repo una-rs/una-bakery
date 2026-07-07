@@ -15,13 +15,13 @@ pub fn create_file(path_str: &str) -> Result<File, OutputError> {
 
     if let Some(parent) = path.parent() {
         create_dir_all(parent).map_err(|e| OutputError::IoError {
-            reason: format!("failed to create the directory ({})", e).into(),
+            reason: format!("failed to create the directory ({})", e),
             path: path_str.into(),
         })?;
     }
 
     File::create(path).map_err(|e| OutputError::IoError {
-        reason: format!("failed to open the file ({})", e).into(),
+        reason: format!("failed to open the file ({})", e),
         path: path_str.into(),
     })
 }

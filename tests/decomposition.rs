@@ -38,7 +38,7 @@ pub fn assert_last_decomposition_codepoint() {
 
     for &key in keys {
         let codepoint = &unicode[key];
-        if codepoint.decomposition.len() != 0 {
+        if !codepoint.decomposition.is_empty() {
             last_with = codepoint.code;
 
             codepoint

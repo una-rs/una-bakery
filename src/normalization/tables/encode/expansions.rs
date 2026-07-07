@@ -115,10 +115,7 @@ impl ExpansionCompositionInfo {
         assert!(dec.len() <= 0x1F);
         assert!(last_starter_idx <= 0x1F);
 
-        let composition_info = match compositions.index.get(&last_starter.code) {
-            Some(composition_info) => Some(composition_info.clone()),
-            None => None,
-        };
+        let composition_info = compositions.index.get(&last_starter.code).copied();
 
         Self {
             marker,
@@ -134,10 +131,7 @@ impl ExpansionCompositionInfo {
         code: u32,
         compositions: &BakedCompositions,
     ) -> Self {
-        let composition_info = match compositions.index.get(&code) {
-            Some(composition_info) => Some(composition_info.clone()),
-            None => None,
-        };
+        let composition_info = compositions.index.get(&code).copied();
 
         Self {
             marker,

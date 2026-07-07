@@ -89,6 +89,6 @@ impl Blocks {
             .values()
             .into_iter()
             .find(|block| block.range().contains(&code))
-            .map(|v| v.clone())
+            .cloned()
     }
 }

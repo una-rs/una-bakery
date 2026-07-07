@@ -1,3 +1,5 @@
+#![allow(clippy::too_many_arguments)]
+
 use super::*;
 use crate::data::ucd::QCMap;
 use crate::normalization::DecompositionCase;
@@ -304,7 +306,7 @@ fn handle_pairs_as_expansions(
     {
         return Some(encode_expansion_common_case(
             decomposition,
-            &[singleton.clone()],
+            std::slice::from_ref(singleton),
             ccc_map,
             compositions,
             false,
@@ -386,7 +388,7 @@ fn handle_hangul(
         let value = match table_type.is_decomposition_only() {
             true => encode_singleton(decomposition),
             false => {
-                encode_expansion_combines_backwards(&[decomposition.clone()], ccc_map, compositions)
+                encode_expansion_combines_backwards(std::slice::from_ref(decomposition), ccc_map, compositions)
             }
         };
 
@@ -588,7 +590,7 @@ fn handle_dec_to_nonstarters(
     | DecompositionCase::NonstarterToNonstarters { decomposition } = case
     {
         if table_type.is_decomposition_only() {
-            return Some(encode_expansion_decomposition_only(decomposition, ccc_map))
+            return Some(encode_expansion_decomposition_only(decomposition, ccc_map));
         }
 
         return Some(encode_expansion_nonstarters(decomposition, ccc_map));

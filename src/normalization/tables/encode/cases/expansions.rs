@@ -155,7 +155,7 @@ fn expansion_decomposition(
 
     let dec_exp_info = ExpansionInfo::from(0, dec);
 
-    value |= (dec_exp_info.baked() as u32) << 8;
+    value |= dec_exp_info.baked() << 8;
 
     (value, expansion)
 }
@@ -172,7 +172,7 @@ fn expansion_starter_combines_backwards(
         offset: 0,
     };
 
-    value |= (exp_info.baked() as u32) << 8;
+    value |= exp_info.baked() << 8;
 
     let mut expansion = starter_expansion_vec(code);
 

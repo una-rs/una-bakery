@@ -64,24 +64,24 @@ pub fn normalize_decomposed(
             }
         }
 
-        if tail.is_empty() {
-            if let Some(next) = iter.next_starter() {
-                if let Some(code) = hangul::compose_hangul(starter.code, next.code) {
-                    starter = unicode[code].clone();
-                    combined = true;
-                    continue;
-                }
-
-                let forwards = match compositions.forwards(starter.code) {
-                    Some(map) => map.clone(),
-                    None => HashMap::new(),
-                };
-
-                if forwards.contains_key(&next.code) {
-                    starter = unicode[forwards[&next.code]].clone();
-                    combined = true;
-                };
+        if tail.is_empty()
+            && let Some(next) = iter.next_starter()
+        {
+            if let Some(code) = hangul::compose_hangul(starter.code, next.code) {
+                starter = unicode[code].clone();
+                combined = true;
+                continue;
             }
+
+            let forwards = match compositions.forwards(starter.code) {
+                Some(map) => map.clone(),
+                None => HashMap::new(),
+            };
+
+            if forwards.contains_key(&next.code) {
+                starter = unicode[forwards[&next.code]].clone();
+                combined = true;
+            };
         }
 
         if !combined {
@@ -178,7 +178,7 @@ impl<'a> ComposingIter<'a> {
             self.next += 1;
         };
 
-        return true;
+        true
     }
 }
 

@@ -46,15 +46,8 @@ impl Compositions {
                 continue;
             }
 
-            forwards
-                .entry(c0)
-                .or_insert(HashMap::new())
-                .insert(c1, codepoint.code);
-
-            backwards
-                .entry(c1)
-                .or_insert(HashMap::new())
-                .insert(c0, codepoint.code);
+            forwards.entry(c0).or_default().insert(c1, codepoint.code);
+            backwards.entry(c1).or_default().insert(c0, codepoint.code);
         }
 
         Self {

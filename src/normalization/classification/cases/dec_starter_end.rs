@@ -38,7 +38,7 @@ pub fn edge_starters(cd: &Classifier, cp: &Codepoint) -> Option<DecompositionCas
         return edge_starters_backwards(cd, cp, dec, backwards.clone());
     }
 
-    let pre = normalize_decomposed(&dec, &cd.unicode, &cd.compositions);
+    let pre = normalize_decomposed(&dec, cd.unicode, &cd.compositions);
 
     assert!(cd.compositions.backwards(pre[0].code).is_none());
 

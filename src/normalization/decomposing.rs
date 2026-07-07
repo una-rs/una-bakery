@@ -12,9 +12,9 @@ pub fn normalize(
     let mut codepoints: Vec<Codepoint> = vec![];
 
     for &cp in source {
-        let mut dec = dec_map.get(cp).as_codepoints(&unicode);
+        let mut dec = dec_map.get(cp).as_codepoints(unicode);
 
-        if dec.len() == 0 {
+        if dec.is_empty() {
             dec = vec![unicode[cp].clone()];
         }
 
@@ -50,7 +50,7 @@ pub fn normalize(
             to += 1;
         }
 
-        codepoints[i..to].sort_by(|a, b| a.ccc.u8().cmp(&b.ccc.u8()));
+        codepoints[i..to].sort_by_key(|c| c.ccc.u8());
 
         i = to;
     }

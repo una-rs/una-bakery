@@ -36,7 +36,7 @@ pub fn write_baked_decompositions(
     let mut data_align = data_bytesize.next_power_of_two();
 
     loop {
-        let chunks = (data_bytesize + data_align - 1) / data_align;
+        let chunks = data_bytesize.div_ceil(data_align);
         let gap = (chunks * data_align) - data_bytesize;
 
         if gap < MAX_ALIGN_OVERHEAD {

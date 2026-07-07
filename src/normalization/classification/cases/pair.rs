@@ -134,10 +134,7 @@ pub fn pair(cd: &Classifier, cp: &Codepoint) -> Option<DecompositionCase> {
     assert!(cd.compositions.backwards(cp.code).is_none());
     assert!(cd.compositions.backwards(c0.code).is_none());
 
-    let starter_combines_forwards = match cd.compositions.forwards(c0.code) {
-        Some(forwards) => Some(forwards.clone()),
-        None => None,
-    };
+    let starter_combines_forwards = cd.compositions.forwards(c0.code).cloned();
 
     // Composition exclusions.
     if cd.exclusions.contains(&cp.code) {
@@ -196,7 +193,7 @@ pub fn pair(cd: &Classifier, cp: &Codepoint) -> Option<DecompositionCase> {
 
     Some(DecompositionCase::Pair {
         decomposition: dec,
-        starter_combines_forwards: starter_combines_forwards,
+        starter_combines_forwards,
     })
 }
 

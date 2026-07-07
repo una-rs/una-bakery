@@ -41,21 +41,19 @@ fn composition_data_stored(
     let case = cases.get(&cp).unwrap();
 
     match compositions.index.get(&cp) {
-        Some(_) => match case {
+        Some(_) => matches!(
+            case,
             DecompositionCase::StarterCombinesForwards { .. }
-            | DecompositionCase::StarterCombinesForwardsBackwards { .. }
-            | DecompositionCase::PairRecombinesIntoOriginalCombinesForwards { .. }
-            | DecompositionCase::EndsWithStarterRecombinesIntoOriginalCombinesForwards { .. }
-            | DecompositionCase::EndsWithNonstarterRecombinesIntoOriginalCombinesForwards {
-                ..
-            } => true,
-            _ => false,
-        },
-        None => match case {
+                | DecompositionCase::StarterCombinesForwardsBackwards { .. }
+                | DecompositionCase::PairRecombinesIntoOriginalCombinesForwards { .. }
+                | DecompositionCase::EndsWithStarterRecombinesIntoOriginalCombinesForwards { .. }
+                | DecompositionCase::EndsWithNonstarterRecombinesIntoOriginalCombinesForwards { .. }
+        ),
+        None => matches!(
+            case,
             DecompositionCase::PairRecombinesIntoOriginal { .. }
-            | DecompositionCase::EndsWithNonstarterRecombinesIntoOriginal { .. }
-            | DecompositionCase::HangulSyllable => true,
-            _ => false,
-        },
+                | DecompositionCase::EndsWithNonstarterRecombinesIntoOriginal { .. }
+                | DecompositionCase::HangulSyllable
+        ),
     }
 }

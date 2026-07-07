@@ -277,7 +277,7 @@ fn case_details(
                 ",
                 fmt_decomposition(decomposition),
                 decomposition.first().unwrap().code,
-                fmt_combines_backwards(&decomposition.first().unwrap(), combines_backwards, ucd)
+                fmt_combines_backwards(decomposition.first().unwrap(), combines_backwards, ucd)
             )
         }
 

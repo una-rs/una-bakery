@@ -39,7 +39,7 @@ impl Decompositions {
 }
 
 impl Decomposition {
-    pub fn as_codepoints<'a>(&self, unicode: &UnicodeData) -> Vec<Codepoint> {
+    pub fn as_codepoints(&self, unicode: &UnicodeData) -> Vec<Codepoint> {
         let mut result: Vec<Codepoint> = vec![];
 
         for entry in self.iter() {

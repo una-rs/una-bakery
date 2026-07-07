@@ -41,7 +41,7 @@ impl DecompositionStats {
     }
 }
 
-fn blocks_as_string(blocks: &Vec<CodepointsBlock>, indent: &str, line_len: usize) -> String {
+fn blocks_as_string(blocks: &[CodepointsBlock], indent: &str, line_len: usize) -> String {
     let mut res = indent.to_owned();
     let indent_len = indent.chars().count();
     let mut cur_len = indent_len;

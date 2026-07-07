@@ -56,7 +56,7 @@ pub fn compose_hangul(first: u32, second: u32) -> Option<u32> {
     let lv = first.wrapping_sub(HANGUL_S_BASE);
     let t = second.wrapping_sub(HANGUL_T_BASE);
 
-    if lv < HANGUL_S_COUNT && lv % HANGUL_T_BLOCK_SIZE == 0 && t < HANGUL_T_COUNT {
+    if lv < HANGUL_S_COUNT && lv.is_multiple_of(HANGUL_T_BLOCK_SIZE) && t < HANGUL_T_COUNT {
         return Some(first + t + 1);
     }
 
@@ -77,16 +77,13 @@ pub fn is_syllable(code: u32) -> bool {
 pub fn decompose_syllable(code: u32) -> Vec<u32> {
     let mut result = vec![];
 
-    match syllable_to_lvt(code) {
-        Some((l, v, t)) => {
-            result.push(HANGUL_L_BASE + l as u32);
-            result.push(HANGUL_V_BASE + v as u32);
+    if let Some((l, v, t)) = syllable_to_lvt(code) {
+        result.push(HANGUL_L_BASE + l as u32);
+        result.push(HANGUL_V_BASE + v as u32);
 
-            if let Some(t) = t {
-                result.push(HANGUL_T_BASE + t as u32);
-            }
+        if let Some(t) = t {
+            result.push(HANGUL_T_BASE + t as u32);
         }
-        None => (),
     }
 
     result
@@ -95,7 +92,7 @@ pub fn decompose_syllable(code: u32) -> Vec<u32> {
 // Returns true if the code point is an LV syllable (i.e., has no trailing jamo).
 pub fn is_lv_syllable(code: u32) -> bool {
     let lv = code.wrapping_sub(HANGUL_S_BASE);
-    lv < HANGUL_S_COUNT && lv % HANGUL_T_BLOCK_SIZE == 0
+    lv < HANGUL_S_COUNT && lv.is_multiple_of(HANGUL_T_BLOCK_SIZE)
 }
 
 // Returns true if the code point is a leading consonant jamo (L).

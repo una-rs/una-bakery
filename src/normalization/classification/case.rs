@@ -253,13 +253,11 @@ pub enum DecompositionCaseTag {
 
 impl DecompositionCase {
      pub fn is_starter_case(&self) -> bool {
-        match self {
+        matches!(self, 
             DecompositionCase::StarterIgnored
             | DecompositionCase::StarterCombinesBackwards { .. }
             | DecompositionCase::StarterCombinesForwards { .. }
-            | DecompositionCase::StarterCombinesForwardsBackwards { .. } => true,
-            _ => false,
-        }
+            | DecompositionCase::StarterCombinesForwardsBackwards { .. })
     }
 
     pub fn is_pairs_case(&self) -> (bool, &[Codepoint]) {

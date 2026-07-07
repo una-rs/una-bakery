@@ -38,7 +38,7 @@ pub fn fmt_combines_backwards(cp: &Codepoint, backwards: &HashMap<u32, u32>, ucd
         .map(|&c| &ucd.unicode[c])
         .collect::<Vec<&Codepoint>>();
 
-    prevs.sort_by(|&a, &b| a.code.cmp(&b.code));
+    prevs.sort_by_key(|&c| c.code);
 
     prevs
         .iter()

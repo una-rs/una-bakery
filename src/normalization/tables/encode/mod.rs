@@ -1,3 +1,5 @@
+#![allow(clippy::module_inception)]
+
 use std::collections::HashMap;
 use std::ops::Range;
 
@@ -25,6 +27,7 @@ pub struct EncodedData {
 impl EncodedData {
     /// Encodes a code point range for subsequent baking into tables.
     /// Sets expansion indices.
+    #[allow(clippy::too_many_arguments)]
     pub fn encode(
         from: u32,
         to: u32,
@@ -86,6 +89,11 @@ impl EncodedData {
     /// Data size.
     pub fn len(&self) -> u32 {
         self.data.len() as u32
+    }
+
+    /// Zero data len.
+    pub fn is_empty(&self) -> bool {
+        self.data.is_empty()
     }
 
     /// Value for a code point.

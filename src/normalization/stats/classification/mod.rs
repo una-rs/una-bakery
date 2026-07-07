@@ -20,7 +20,7 @@ impl DecompositionStats {
         let mut data: Vec<DecompositionGroupStats> = DecompositionCaseTag::table()
             .iter()
             .map(|meta| DecompositionGroupStats {
-                meta: meta.clone(),
+                meta: *meta,
                 codepoints: Vec::new(),
                 blocks: Vec::new(),
             })
