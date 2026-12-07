@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 
-use crate::data::ucd::*;
+use crate::data::ucd::UnicodeData;
+use crate::data::ucd::normalization::{CompositionExclusions, QCMap};
 use crate::errors::ClassifierError;
 use crate::normalization::composition::Compositions;
 use crate::normalization::{Decompositions, NormType};

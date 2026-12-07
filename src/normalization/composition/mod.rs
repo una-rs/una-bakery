@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::data::ucd::CompositionExclusions;
+use crate::data::ucd::normalization::CompositionExclusions;
 use crate::data::ucd::UnicodeData;
 
 /// Maps used for NFC/NFKC composition tables: whether a code point can combine with a following and/or preceding code point.

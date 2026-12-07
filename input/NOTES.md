@@ -32,4 +32,13 @@ Unicode data files license: https://www.unicode.org/license.txt
 - [UCD/CompositionExclusions.txt](UCD/CompositionExclusions.txt) — Composition exclusions
   [[source]](https://www.unicode.org/Public/17.0.0/ucd/CompositionExclusions.txt)
   [[doc]](https://www.unicode.org/reports/tr44/#CompositionExclusions.txt)
-  
+
+**Grapheme clustering**:
+
+- [UCD/auxilary/GraphemeBreakProperty.txt] — Grapheme break property
+  [[source]](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakProperty.txt)
+  [[doc]](https://www.unicode.org/reports/tr44/#GraphemeBreakProperty.txt)
+
+- [UCD/auxilary/GraphemeBreakTest.txt] — Grapheme clustering tests
+  [[source]](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt)
+  [[doc]](https://www.unicode.org/reports/tr44/#Segmentation_Test_Files)

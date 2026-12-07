@@ -1,4 +1,4 @@
-use crate::data::ucd::QCMap;
+use crate::data::ucd::normalization::QCMap;
 use crate::normalization::LAST_DECOMPOSITION_CODEPOINT;
 
 #[derive(Clone, Copy, Debug)]

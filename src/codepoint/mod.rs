@@ -6,6 +6,7 @@ mod decomposition;
 mod general_category;
 mod numeric_type;
 mod simple_case_mapping;
+mod grapheme_break;
 
 pub use bidi_class::*;
 pub use bidi_mirrored::*;
@@ -15,6 +16,7 @@ pub use decomposition::*;
 pub use general_category::*;
 pub use numeric_type::*;
 pub use simple_case_mapping::*;
+pub use grapheme_break::*;
 
 /// A Unicode code point.
 /// Source: UCD, UnicodeData.txt.

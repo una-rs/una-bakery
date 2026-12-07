@@ -1,7 +1,7 @@
 #![allow(clippy::too_many_arguments)]
 
 use super::*;
-use crate::data::ucd::QCMap;
+use crate::data::ucd::normalization::QCMap;
 use crate::normalization::DecompositionCase;
 
 /// Encodes decomposition information for a code point into a single u32.
