@@ -2,6 +2,7 @@ use std::collections::HashMap;
 
 use crate::codepoint::CodepointsBlock;
 use crate::data::UCD_BLOCKS;
+use crate::utils::parse_range;
 
 const SOURCE: &str = "Blocks.txt";
 
@@ -35,7 +36,6 @@ impl Blocks {
             }
 
             let (range, name) = line.split_once(';').unwrap_or_else(|| err!());
-            let (from, to) = range.split_once("..").unwrap_or_else(|| err!());
 
             // When comparing block names, casing, whitespace, hyphens, and underbars are ignored.
             let key: String = name
@@ -45,9 +45,7 @@ impl Blocks {
                 .collect();
 
             let name = name.trim();
-
-            let from = u32::from_str_radix(from, 16).unwrap_or_else(|v| err!(prop: "from", v));
-            let to = u32::from_str_radix(to, 16).unwrap_or_else(|_| err!(prop: "to", to));
+            let (from, to) = parse_range(range, SOURCE, line, i + 1);
 
             if map.contains_key(&key) {
                 err!(key: key);
