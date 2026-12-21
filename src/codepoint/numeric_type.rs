@@ -1,4 +1,4 @@
-use crate::errors::UnknownPropertyValue;
+use crate::errors::PropertyValueError;
 
 /// Numeric Type and Numeric Value.
 /// Taken from the UCD: fields 6, 7, and 8 of UnicodeData.txt.
@@ -29,7 +29,7 @@ impl NumericType {
 }
 
 impl TryFrom<(&str, &str, &str)> for NumericType {
-    type Error = UnknownPropertyValue;
+    type Error = PropertyValueError;
 
     fn try_from(v: (&str, &str, &str)) -> Result<Self, Self::Error> {
         let mask = u8::from(!v.0.is_empty())
@@ -37,8 +37,8 @@ impl TryFrom<(&str, &str, &str)> for NumericType {
             | u8::from(!v.2.is_empty()) << 2;
 
         let value = match mask {
-            0b111 => Self::Decimal(v.0.parse().map_err(|_| v.0.to_string())?),
-            0b110 => Self::Digit(v.1.parse().map_err(|_| v.1.to_string())?),
+            0b111 => Self::Decimal(v.0.parse().map_err(|_| PropertyValueError::new("numeric",v.0))?),
+            0b110 => Self::Digit(v.1.parse().map_err(|_| PropertyValueError::new("numeric", v.1))?),
             0b100 => Self::Numeric(v.2.to_owned()),
             0b000 => Self::None,
             _ => unreachable!(),

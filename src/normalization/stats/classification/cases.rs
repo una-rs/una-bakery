@@ -4,7 +4,7 @@ use super::fmt_codepoint::*;
 use super::fmt_combines::*;
 use super::fmt_decomposition::*;
 use crate::codepoint::Codepoint;
-use crate::data::UCD;
+use crate::data::ucd::UCD;
 use crate::errors::OutputError;
 use crate::hangul;
 use crate::normalization::*;

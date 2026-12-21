@@ -1,4 +1,4 @@
-use crate::errors::UnknownPropertyValue;
+use crate::errors::PropertyValueError;
 
 /// General Category (GC).
 /// Taken from the UCD: second field of UnicodeData.txt.
@@ -154,7 +154,7 @@ impl GeneralCategory {
 }
 
 impl TryFrom<&str> for GeneralCategory {
-    type Error = UnknownPropertyValue;
+    type Error = PropertyValueError;
 
     #[inline]
     fn try_from(abbr: &str) -> Result<Self, Self::Error> {
@@ -189,7 +189,7 @@ impl TryFrom<&str> for GeneralCategory {
             "Sc" => Self::CurrencySymbol,
             "Sk" => Self::ModifierSymbol,
             "So" => Self::OtherSymbol,
-            _ => return Err(abbr.to_string()),
+            _ => return Err(PropertyValueError::new("GC", abbr)),
         })
     }
 }

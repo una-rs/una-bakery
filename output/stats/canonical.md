@@ -14,7 +14,7 @@
 
    `Tulu-Tigalari`, `Gurung Khema`, `Kirat Rai`
 
-### 4. Nonstarter (925)
+### 4. Nonstarter (959)
 
    `Combining Diacritical Marks`, `Cyrillic`, `Hebrew`, `Arabic`, `Syriac`, `NKo`, `Samaritan`, `Mandaic`, 
    `Arabic Extended-B`, `Arabic Extended-A`, `Devanagari`, `Bengali`, `Gurmukhi`, `Gujarati`, `Oriya`, `Tamil`, 
@@ -30,8 +30,8 @@
    `Tirhuta`, `Siddham`, `Modi`, `Takri`, `Ahom`, `Dogra`, `Dives Akuru`, `Nandinagari`, `Zanabazar Square`, `Soyombo`, 
    `Bhaiksuki`, `Masaram Gondi`, `Gunjala Gondi`, `Kawi`, `Gurung Khema`, `Bassa Vah`, `Pahawh Hmong`, 
    `Ideographic Symbols and Punctuation`, `Duployan`, `Musical Symbols`, `Ancient Greek Musical Notation`, 
-   `Glagolitic Supplement`, `Cyrillic Extended-D`, `Nyiakeng Puachue Hmong`, `Toto`, `Wancho`, `Nag Mundari`, 
-   `Ol Onal`, `Tai Yo`, `Mende Kikakui`, `Adlam`
+   `Musical Symbols Supplement`, `Glagolitic Supplement`, `Cyrillic Extended-D`, `Nyiakeng Puachue Hmong`, `Toto`, 
+   `Wancho`, `Nag Mundari`, `Ol Onal`, `Tai Yo`, `Mende Kikakui`, `Adlam`
 
 ### 5. Nonstarter (combines backwards) (39)
 

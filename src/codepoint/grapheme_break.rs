@@ -1,4 +1,6 @@
-use crate::errors::GraphemesError;
+use std::fmt::Display;
+
+use crate::errors::PropertyValueError;
 
 /// Grapheme cluster break property.
 ///
@@ -34,7 +36,7 @@ pub enum GraphemeClusterBreakProperty {
 // GCB; GAZ                              ; Glue_After_Zwj
 
 impl TryFrom<&str> for GraphemeClusterBreakProperty {
-    type Error = GraphemesError;
+    type Error = PropertyValueError;
 
     fn try_from(value: &str) -> Result<Self, Self::Error> {
         let value = match value {
@@ -52,12 +54,33 @@ impl TryFrom<&str> for GraphemeClusterBreakProperty {
             "ZWJ" => Self::ZeroWidthJoiner,
             "Regional_Indicator" => Self::RegionalIndicator,
             _ => {
-                return Err(GraphemesError::InvalidProperty {
-                    property: value.to_owned(),
-                });
+                return Err(PropertyValueError::new("GCB property", value));
             }
         };
 
         Ok(value)
+    }
+}
+
+impl Display for GraphemeClusterBreakProperty {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let str = match self {
+            GraphemeClusterBreakProperty::Other => "XX",
+            GraphemeClusterBreakProperty::SpacingMark => "SM",
+            GraphemeClusterBreakProperty::CR => "CR",
+            GraphemeClusterBreakProperty::LF => "LF",
+            GraphemeClusterBreakProperty::Extend => "EX",
+            GraphemeClusterBreakProperty::LVT => "LVT",
+            GraphemeClusterBreakProperty::LV => "LV",
+            GraphemeClusterBreakProperty::L => "L",
+            GraphemeClusterBreakProperty::V => "V",
+            GraphemeClusterBreakProperty::T => "T",
+            GraphemeClusterBreakProperty::Prepend => "PP",
+            GraphemeClusterBreakProperty::Control => "CN",
+            GraphemeClusterBreakProperty::ZeroWidthJoiner => "ZWJ",
+            GraphemeClusterBreakProperty::RegionalIndicator => "RI",
+        };
+
+        f.write_str(str)
     }
 }

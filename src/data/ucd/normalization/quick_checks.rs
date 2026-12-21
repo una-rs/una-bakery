@@ -1,9 +1,10 @@
 use std::collections::HashMap;
 
-use crate::errors::*;
+use crate::data::UCD_DERIVED_NORM_PROPS;
 use crate::normalization::NormType;
+use crate::utils::parse_range;
 
-const NAME: &str = "DerivedNormalizationProps.txt";
+const SOURCE: &str = "DerivedNormalizationProps.txt";
 
 pub struct QuickChecks {
     pub nfd: QCMap,
@@ -27,27 +28,20 @@ impl QCMap {
 ///
 /// https://www.unicode.org/reports/tr44/#Decompositions_and_Normalization
 impl QuickChecks {
-    pub fn parse(source: &str) -> Result<Self, ParserError> {
+    pub fn parse() -> Self {
         let mut nfd = HashMap::new();
         let mut nfc = HashMap::new();
         let mut nfkd = HashMap::new();
         let mut nfkc = HashMap::new();
 
-        for (i, line) in source.lines().enumerate() {
+        for (i, line) in UCD_DERIVED_NORM_PROPS.lines().enumerate() {
+            #[rustfmt::skip]
             macro_rules! err {
-                (InvalidSourceLine) => {
-                    ParserError::InvalidSourceLine {
-                        source: NAME,
-                        line: i + 1,
-                    }
+                () => {
+                    panic!("Invalid source line: {}[{}]: {}", SOURCE, i + 1, line)
                 };
-                (InvalidPropertyValue, $p:expr, $v:expr) => {
-                    ParserError::InvalidPropertyValue {
-                        source: NAME,
-                        line: i + 1,
-                        property: $p,
-                        value: $v.to_string(),
-                    }
+                (prop: $prop: expr, $val: expr) => {
+                    panic!("Invalid property `{}` = \"{}\", {}[{}]: {}", $prop, $val, SOURCE, i + 1, line)
                 };
             }
 
@@ -65,16 +59,12 @@ impl QuickChecks {
                 Err(_) => continue,
             };
 
-            let mark = value
-                .trim()
-                .chars()
-                .next()
-                .ok_or_else(|| err!(InvalidSourceLine))?;
+            let mark = value.trim().chars().next().unwrap_or_else(|| err!());
 
             if (["NFD_QC", "NFKD_QC"].contains(&group) && !['Y', 'N'].contains(&mark))
                 || (["NFC_QC", "NFKC_QC"].contains(&group) && !['Y', 'N', 'M'].contains(&mark))
             {
-                return Err(err!(InvalidPropertyValue, "value", mark));
+                err!(prop: "value", mark);
             }
 
             let map = match group {
@@ -85,32 +75,19 @@ impl QuickChecks {
                 _ => continue,
             };
 
-            match codes.split_once("..") {
-                Some((from_str, to_str)) => {
-                    let from = u32::from_str_radix(from_str, 16)
-                        .map_err(|_| err!(InvalidPropertyValue, "code:from", codes))?;
+            let (from, to) = parse_range(codes, SOURCE, line, i + 1);
 
-                    let to = u32::from_str_radix(to_str, 16)
-                        .map_err(|_| err!(InvalidPropertyValue, "code:to", codes))?;
-
-                    for code in from..=to {
-                        map.insert(code, mark);
-                    }
-                }
-                None => {
-                    let code = u32::from_str_radix(codes, 16)
-                        .map_err(|_| err!(InvalidPropertyValue, "code", codes))?;
-                    map.insert(code, mark);
-                }
-            };
+            for code in from..=to {
+                map.insert(code, mark);
+            }
         }
 
-        Ok(Self {
+        Self {
             nfd: QCMap(nfd),
             nfc: QCMap(nfc),
             nfkd: QCMap(nfkd),
             nfkc: QCMap(nfkc),
-        })
+        }
     }
 
     pub fn composing(&self, norm_type: NormType) -> &QCMap {

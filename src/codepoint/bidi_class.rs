@@ -1,4 +1,4 @@
-use crate::errors::UnknownPropertyValue;
+use crate::errors::PropertyValueError;
 
 /// Bidirectional text class (bidi class).
 /// Taken from the UCD: fourth field of UnicodeData.txt.
@@ -92,7 +92,7 @@ impl BidiClass {
 }
 
 impl TryFrom<&str> for BidiClass {
-    type Error = UnknownPropertyValue;
+    type Error = PropertyValueError;
 
     #[inline]
     fn try_from(abbr: &str) -> Result<Self, Self::Error> {
@@ -120,7 +120,7 @@ impl TryFrom<&str> for BidiClass {
             "RLI" => Self::RightToLeftIsolate,
             "FSI" => Self::FirstStrongIsolate,
             "PDI" => Self::PopDirectionalIsolate,
-            _ => return Err(abbr.to_string()),
+            _ => return Err(PropertyValueError::new("Bidi class", abbr)),
         })
     }
 }

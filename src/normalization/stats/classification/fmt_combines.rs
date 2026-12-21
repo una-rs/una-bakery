@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use super::fmt_codepoint::*;
 use crate::codepoint::Codepoint;
-use crate::data::UCD;
+use crate::data::ucd::UCD;
 
 pub fn fmt_combines_forwards(forwards: &HashMap<u32, u32>, ucd: &UCD) -> String {
     let mut seconds = forwards

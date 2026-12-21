@@ -1,7 +1,7 @@
 use std::io::Write as _;
 
 use super::*;
-use crate::data::UCD;
+use crate::data::ucd::UCD;
 use crate::errors::OutputError;
 use crate::normalization::*;
 use crate::utils;

@@ -1,6 +1,6 @@
 use std::fmt::Display;
 
-use crate::errors::GraphemesError;
+use crate::errors::PropertyValueError;
 
 #[derive(Debug, PartialEq, Clone, Copy)]
 #[repr(u8)]
@@ -10,16 +10,14 @@ pub enum GraphemeBreakRule {
 }
 
 impl TryFrom<char> for GraphemeBreakRule {
-    type Error = GraphemesError;
+    type Error = PropertyValueError;
 
     fn try_from(value: char) -> Result<Self, Self::Error> {
         let value = match value {
             '×' => Self::Join,
             '÷' => Self::Break,
             _ => {
-                return Err(GraphemesError::InvalidProperty {
-                    property: value.to_string(),
-                });
+                return Err(PropertyValueError::new("GCB rule", &value.to_string()));
             }
         };
 
@@ -61,7 +59,7 @@ pub enum GraphemeBreakTestRuleCode {
 }
 
 impl TryFrom<&str> for GraphemeBreakTestRuleCode {
-    type Error = GraphemesError;
+    type Error = PropertyValueError;
 
     fn try_from(value: &str) -> Result<Self, Self::Error> {
         let rule = match value {
@@ -81,11 +79,7 @@ impl TryFrom<&str> for GraphemeBreakTestRuleCode {
             "12.0" => Self::GB12,
             "13.0" => Self::GB13,
             "999.0" => Self::GB999,
-            _ => {
-                return Err(GraphemesError::InvalidProperty {
-                    property: value.to_owned(),
-                });
-            }
+            _ => return Err(PropertyValueError::new("GCB test rule code", value)),
         };
 
         Ok(rule)

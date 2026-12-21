@@ -1,8 +1,8 @@
 use std::ops::Deref;
 
-use crate::errors::*;
+use crate::data::UCD_COMPOSITION_EXCLUSIONS;
 
-const NAME: &str = "CompositionExclusions.txt";
+const SOURCE: &str = "CompositionExclusions.txt";
 
 /// CompositionExclusions.txt from the UCD.
 ///
@@ -12,34 +12,33 @@ const NAME: &str = "CompositionExclusions.txt";
 pub struct CompositionExclusions(Vec<u32>);
 
 impl CompositionExclusions {
-    pub fn parse(source: &str) -> Result<Self, ParserError> {
+    pub fn parse() -> Self {
         let mut exclusions = vec![];
 
-        for (i, line) in source.lines().enumerate() {
+        for (i, line) in UCD_COMPOSITION_EXCLUSIONS.lines().enumerate() {
+            #[rustfmt::skip]
+            macro_rules! err {
+                () => {
+                    panic!("Invalid source line: {}[{}]: {}", SOURCE, i + 1, line)
+                };
+                (prop: $prop: expr, $val: expr) => {
+                    panic!("Invalid property `{}` = \"{}\", {}[{}]: {}", $prop, $val, SOURCE, i + 1, line)
+                };
+            }
+
             if line.is_empty() || line.starts_with('#') {
                 continue;
             }
 
-            let (code, _) = line
-                .split_once('#')
-                .ok_or_else(|| ParserError::InvalidSourceLine {
-                    source: NAME,
-                    line: i + 1,
-                })?;
+            let (code, _) = line.split_once('#').unwrap_or_else(|| err!());
 
-            let code = u32::from_str_radix(code.trim(), 16).map_err(|_| {
-                ParserError::InvalidPropertyValue {
-                    source: NAME,
-                    line: i + 1,
-                    property: "code",
-                    value: code.trim().to_string(),
-                }
-            })?;
+            let code =
+                u32::from_str_radix(code.trim(), 16).unwrap_or_else(|_| err!(prop: "code", code));
 
             exclusions.push(code);
         }
 
-        Ok(Self(exclusions))
+        Self(exclusions)
     }
 }
 

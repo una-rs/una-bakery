@@ -1,4 +1,4 @@
-use crate::errors::UnknownPropertyValue;
+use crate::errors::PropertyValueError;
 
 /// A "mirrored" character in bidirectional text (Bidi Mirrored).
 /// Taken from the UCD: ninth field of UnicodeData.txt.
@@ -17,14 +17,14 @@ impl BidiMirrored {
 }
 
 impl TryFrom<&str> for BidiMirrored {
-    type Error = UnknownPropertyValue;
+    type Error = PropertyValueError;
 
     #[inline]
     fn try_from(value: &str) -> Result<Self, Self::Error> {
         Ok(match value {
             "Y" => Self(true),
             "N" => Self(false),
-            _ => return Err(value.to_string()),
+            _ => return Err(PropertyValueError::new("Bidi mirrored", value)),
         })
     }
 }

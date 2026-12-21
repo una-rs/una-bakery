@@ -3,6 +3,8 @@
     as some details may be non-obvious or only briefly mentioned (or omitted) in the official documentation.
 */
 
+use una_bakery::data::ucd::UCD;
+
 const LAST_CODEPOINT_WITH_DECOMPOSITION: u32 = 0x2FA1D;
 const LAST_CODEPOINT_IN_DECOMPOSITION: u32 = 0x2A600;
 
@@ -10,7 +12,7 @@ const LAST_CODEPOINT_IN_DECOMPOSITION: u32 = 0x2A600;
 /// it will never appear in the decomposition of other code points.
 #[test]
 pub fn assert_missing_codepoint_decomposition_rule() {
-    let unicode = una_bakery::data::ucd().unwrap().unicode;
+    let unicode = UCD::new().unicode;
 
     for codepoint in unicode.values() {
         for &dec_code in codepoint.decomposition.iter() {
@@ -28,7 +30,7 @@ pub fn assert_missing_codepoint_decomposition_rule() {
 /// Also, lets check the last codepoint which can be mentioned in a decomposition (`U+2A600`).
 #[test]
 pub fn assert_last_decomposition_codepoint() {
-    let unicode = una_bakery::data::ucd().unwrap().unicode;
+    let unicode = UCD::new().unicode;
 
     let mut keys: Vec<_> = unicode.keys().collect();
     keys.sort_unstable_by(|a, b| b.cmp(a));
@@ -68,7 +70,7 @@ pub fn assert_last_decomposition_codepoint() {
 /// It's important to understand that decompositions listed in UnicodeData.txt can be further "unfolded", even for NFD.
 #[test]
 pub fn assert_unicode_nfd_expandable() {
-    let unicode = una_bakery::data::ucd().unwrap().unicode;
+    let unicode = UCD::new().unicode;
 
     let mut expands = false;
 
@@ -78,7 +80,7 @@ pub fn assert_unicode_nfd_expandable() {
         }
 
         for &dec_code in codepoint.decomposition.iter() {
-            // We can safely unwrap here because we know that every code point appearing in any decomposition has an entry in the table.
+            // We know that every code point appearing in any decomposition has an entry in the table.
             let dec_codepoint = &unicode[dec_code];
 
             // Any code point appearing in a decomposition has its own NFD decomposition.

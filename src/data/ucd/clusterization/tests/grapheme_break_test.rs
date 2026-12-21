@@ -2,51 +2,53 @@ use std::ops::Deref;
 
 use super::GraphemeBreakRule;
 use super::GraphemeBreakTestRuleCode;
-use crate::errors::*;
+use crate::data::UCD_GBP_TESTS;
 
-const NAME: &str = "auxilary/GraphemeBreakTest.txt";
+const SOURCE: &str = "auxiliary/GraphemeBreakTest.txt";
 
-/// auxilary/GraphemeBreakTest.txt from the UCD.
+/// auxiliary/GraphemeBreakTest.txt from the UCD.
 ///
 /// Grapheme clustering tests.
 ///
 /// https://www.unicode.org/reports/tr29
-pub struct GraphemeBreakTest(Vec<Vec<GraphemeBreakTestChunk>>);
+pub struct GraphemeBreakTests(Vec<Vec<GraphemeBreakTestChunk>>);
 
 pub struct GraphemeBreakTestChunk {
-    rule: GraphemeBreakRule,
-    code: GraphemeBreakTestRuleCode,
-    codepoint: u32,
-    description: String,
+    pub rule: GraphemeBreakRule,
+    pub code: GraphemeBreakTestRuleCode,
+    pub codepoint: u32,
+    pub description: String,
 }
 
-impl GraphemeBreakTest {
-    pub fn parse(source: &str) -> Result<Self, ParserError> {
+impl GraphemeBreakTests {
+    pub fn parse() -> Self {
         let mut tests = vec![];
 
-        for (i, line) in source.lines().enumerate() {
+        for (i, line) in UCD_GBP_TESTS.lines().enumerate() {
+            #[rustfmt::skip]
+            macro_rules! err {
+                () => {
+                    panic!("Invalid source line: {}[{}]: {}", SOURCE, i + 1, line)
+                };
+            }
+
             if line.is_empty() || line.starts_with('#') {
                 continue;
             }
 
-            let (rules, description) =
-                line.split_once("#")
-                    .ok_or_else(|| ParserError::InvalidSourceLine {
-                        source: NAME,
-                        line: i + 1,
-                    })?;
+            let (rules, description) = line.split_once("#").unwrap_or_else(|| err!());
 
-            let rules = parse_rules(rules, i)?;
-            let description = parse_description(description, i)?;
+            let rules = parse_rules(rules, i + 1);
+            let description = parse_description(description, i + 1);
 
-            tests.push(make_entry(rules, description, i)?);
+            tests.push(make_entry(rules, description, line, i + 1));
         }
 
-        Ok(Self(tests))
+        Self(tests)
     }
 }
 
-impl Deref for GraphemeBreakTest {
+impl Deref for GraphemeBreakTests {
     type Target = Vec<Vec<GraphemeBreakTestChunk>>;
 
     fn deref(&self) -> &Self::Target {
@@ -54,18 +56,11 @@ impl Deref for GraphemeBreakTest {
     }
 }
 
-fn parse_rules(
-    source: &str,
-    line_index: usize,
-) -> Result<Vec<(GraphemeBreakRule, u32)>, ParserError> {
+fn parse_rules(line: &str, line_index: usize) -> Vec<(GraphemeBreakRule, u32)> {
+    #[rustfmt::skip]
     macro_rules! err {
-        ($prop: expr, $val: expr) => {
-            ParserError::InvalidPropertyValue {
-                source: NAME,
-                line: line_index + 1,
-                property: $prop,
-                value: $val.to_string(),
-            }
+        (prop: $prop: expr, $val: expr) => {
+            panic!("Invalid property `{}` = \"{}\", {}[{}]: {}", $prop, $val, SOURCE, line_index, line)
         };
     }
 
@@ -74,15 +69,17 @@ fn parse_rules(
     let mut rule = GraphemeBreakRule::Join;
     let mut code = String::new();
 
-    for c in source.trim().chars() {
+    for c in line.trim().chars() {
         match c {
             '÷' | '×' => {
                 if !code.is_empty() {
-                    let cp = u32::from_str_radix(&code, 16).map_err(|_| err!("code", code))?;
+                    let cp =
+                        u32::from_str_radix(&code, 16).unwrap_or_else(|_| err!(prop: "code", code));
                     chunks.push((rule, cp));
                 };
 
-                rule = GraphemeBreakRule::try_from(c).unwrap();
+                rule =
+                    GraphemeBreakRule::try_from(c).unwrap_or_else(|e| err!(prop: e.name, e.value));
                 code.clear();
             }
             '0'..='9' | 'A'..='F' => code.push(c),
@@ -91,28 +88,27 @@ fn parse_rules(
     }
 
     if !code.is_empty() {
-        return Err(err!("code", code));
+        err!(prop: "code", code);
     }
 
     if rule != GraphemeBreakRule::Break {
-        return Err(err!("rule", rule));
+        err!(prop: "rule", rule);
     }
 
-    Ok(chunks)
+    chunks
 }
 
 fn parse_description(
-    source: &str,
+    line: &str,
     line_index: usize,
-) -> Result<Vec<(GraphemeBreakRule, GraphemeBreakTestRuleCode, String)>, ParserError> {
+) -> Vec<(GraphemeBreakRule, GraphemeBreakTestRuleCode, String)> {
+    #[rustfmt::skip]
     macro_rules! err {
-        ($prop: expr, $val: expr) => {
-            ParserError::InvalidPropertyValue {
-                source: NAME,
-                line: line_index + 1,
-                property: $prop,
-                value: $val.to_string(),
-            }
+        () => {
+            panic!("Invalid source line: {}[{}]: {}", SOURCE, line_index, line)
+        };
+        (prop: $prop: expr, $val: expr) => {
+            panic!("Invalid property `{}` = \"{}\", {}[{}]: {}", $prop, $val, SOURCE, line_index, line)
         };
     }
 
@@ -125,94 +121,86 @@ fn parse_description(
 
     #[derive(Debug, Clone, Copy, PartialEq)]
     enum State {
-        ExpectRule,
-        ExpectCode,
-        ExpectDesc,
+        Rule,
+        Code,
+        Desc,
     }
 
-    let mut state = State::ExpectRule;
+    let mut expect = State::Rule;
 
     macro_rules! check_state {
         ($state: expr) => {
-            if state != $state {
-                return Err(ParserError::InvalidSourceLine {
-                    source: NAME,
-                    line: line_index + 1,
-                });
+            if expect != $state {
+                err!();
             }
         };
     }
     macro_rules! switch_state {
         ($from: expr, $to: expr) => {
             check_state!($from);
-            state = $to
+            expect = $to
         };
     }
 
-    for c in source.trim().chars() {
+    for c in line.trim().chars() {
         match c {
             '÷' | '×' => {
                 if let Some(rule) = rule {
                     chunks.push((rule, rule_code, desc.trim().to_owned()));
                 }
 
-                state = State::ExpectRule;
+                expect = State::Rule;
 
-                rule = Some(GraphemeBreakRule::try_from(c).unwrap());
+                rule = Some(
+                    GraphemeBreakRule::try_from(c).unwrap_or_else(|e| err!(prop: e.name, e.value)),
+                );
+
                 code.clear();
                 desc.clear();
             }
             '[' => {
-                switch_state!(State::ExpectRule, State::ExpectCode);
+                switch_state!(State::Rule, State::Code);
             }
             ']' => {
-                switch_state!(State::ExpectCode, State::ExpectDesc);
+                switch_state!(State::Code, State::Desc);
 
-                rule_code = GraphemeBreakTestRuleCode::try_from(code.as_str()).map_err(|e| {
-                    err!(
-                        "rule",
-                        match e {
-                            GraphemesError::InvalidProperty { property } => property,
-                        }
-                    )
-                })?
+                rule_code = GraphemeBreakTestRuleCode::try_from(code.as_str())
+                    .unwrap_or_else(|e| err!(prop: e.name, e.value))
             }
-            _ => match state {
-                State::ExpectRule => (),
-                State::ExpectCode => code.push(c),
-                State::ExpectDesc => desc.push(c),
+            _ => match expect {
+                State::Rule => (),
+                State::Code => code.push(c),
+                State::Desc => desc.push(c),
             },
         }
     }
 
     if rule != Some(GraphemeBreakRule::Break) {
-        return Err(err!(
-            "rule",
+        err!(prop: "rule",
             match rule {
                 Some(rule) => rule.to_string(),
                 None => "None".to_owned(),
             }
-        ));
+        );
     };
 
     if rule_code != GraphemeBreakTestRuleCode::GB03 {
-        return Err(err!("code", rule_code));
+        err!(prop: "code", rule_code);
     }
 
-    Ok(chunks)
+    chunks
 }
 
 fn make_entry(
     rules: Vec<(GraphemeBreakRule, u32)>,
     desc: Vec<(GraphemeBreakRule, GraphemeBreakTestRuleCode, String)>,
+    line: &str,
     line_index: usize,
-) -> Result<Vec<GraphemeBreakTestChunk>, ParserError> {
+) -> Vec<GraphemeBreakTestChunk> {
+    #[rustfmt::skip]
     macro_rules! err {
         () => {
-            return Err(ParserError::InvalidSourceLine {
-                source: NAME,
-                line: line_index + 1,
-            });
+            panic!("Invalid source line: {}[{}]: {}", SOURCE, line_index, line)
         };
     }
 
@@ -235,5 +223,5 @@ fn make_entry(
         });
     }
 
-    Ok(entry)
+    entry
 }

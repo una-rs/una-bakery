@@ -14,7 +14,7 @@
 
    `Tulu-Tigalari`, `Gurung Khema`, `Kirat Rai`
 
-### 4. Nonstarter (925)
+### 4. Nonstarter (959)
 
    `Combining Diacritical Marks`, `Cyrillic`, `Hebrew`, `Arabic`, `Syriac`, `NKo`, `Samaritan`, `Mandaic`, 
    `Arabic Extended-B`, `Arabic Extended-A`, `Devanagari`, `Bengali`, `Gurmukhi`, `Gujarati`, `Oriya`, `Tamil`, 
@@ -30,35 +30,36 @@
    `Tirhuta`, `Siddham`, `Modi`, `Takri`, `Ahom`, `Dogra`, `Dives Akuru`, `Nandinagari`, `Zanabazar Square`, `Soyombo`, 
    `Bhaiksuki`, `Masaram Gondi`, `Gunjala Gondi`, `Kawi`, `Gurung Khema`, `Bassa Vah`, `Pahawh Hmong`, 
    `Ideographic Symbols and Punctuation`, `Duployan`, `Musical Symbols`, `Ancient Greek Musical Notation`, 
-   `Glagolitic Supplement`, `Cyrillic Extended-D`, `Nyiakeng Puachue Hmong`, `Toto`, `Wancho`, `Nag Mundari`, 
-   `Ol Onal`, `Tai Yo`, `Mende Kikakui`, `Adlam`
+   `Musical Symbols Supplement`, `Glagolitic Supplement`, `Cyrillic Extended-D`, `Nyiakeng Puachue Hmong`, `Toto`, 
+   `Wancho`, `Nag Mundari`, `Ol Onal`, `Tai Yo`, `Mende Kikakui`, `Adlam`
 
 ### 5. Nonstarter (combines backwards) (39)
 
    `Combining Diacritical Marks`, `Arabic`, `Devanagari`, `Telugu`, `Sinhala`, `Hiragana`, `Kaithi`
 
-### 6. Singleton (starter → starter) (2471)
+### 6. Singleton (starter → starter) (2531)
 
-   `Latin-1 Supplement`, `Spacing Modifier Letters`, `Greek and Coptic`, `Tibetan`, `Georgian`, `Phonetic Extensions`, 
-   `Phonetic Extensions Supplement`, `Greek Extended`, `General Punctuation`, `Superscripts and Subscripts`, 
-   `Letterlike Symbols`, `Miscellaneous Technical`, `Enclosed Alphanumerics`, `Tifinagh`, `CJK Radicals Supplement`, 
-   `Kangxi Radicals`, `CJK Symbols and Punctuation`, `Hangul Compatibility Jamo`, `Kanbun`, 
-   `Enclosed CJK Letters and Months`, `Cyrillic Extended-B`, `Latin Extended-D`, `Latin Extended-E`, 
-   `CJK Compatibility Ideographs`, `Alphabetic Presentation Forms`, `Arabic Presentation Forms-A`, `Vertical Forms`, 
-   `CJK Compatibility Forms`, `Small Form Variants`, `Arabic Presentation Forms-B`, `Halfwidth and Fullwidth Forms`, 
-   `Latin Extended-F`, `Symbols for Legacy Computing Supplement`, `Mathematical Alphanumeric Symbols`, 
-   `Cyrillic Extended-D`, `Arabic Mathematical Alphabetic Symbols`, `Enclosed Alphanumeric Supplement`, 
-   `Enclosed Ideographic Supplement`, `Symbols for Legacy Computing`, `CJK Compatibility Ideographs Supplement`
+   `Latin-1 Supplement`, `Spacing Modifier Letters`, `Greek and Coptic`, `Armenian`, `Tibetan`, `Georgian`, 
+   `Phonetic Extensions`, `Phonetic Extensions Supplement`, `Greek Extended`, `General Punctuation`, 
+   `Superscripts and Subscripts`, `Letterlike Symbols`, `Miscellaneous Technical`, `Enclosed Alphanumerics`, 
+   `Tifinagh`, `CJK Radicals Supplement`, `Kangxi Radicals`, `CJK Symbols and Punctuation`, 
+   `Hangul Compatibility Jamo`, `Kanbun`, `Enclosed CJK Letters and Months`, `Cyrillic Extended-B`, `Latin Extended-D`, 
+   `Latin Extended-E`, `CJK Compatibility Ideographs`, `Alphabetic Presentation Forms`, `Arabic Presentation Forms-A`, 
+   `Vertical Forms`, `CJK Compatibility Forms`, `Small Form Variants`, `Arabic Presentation Forms-B`, 
+   `Halfwidth and Fullwidth Forms`, `Latin Extended-F`, `Symbols for Legacy Computing Supplement`, 
+   `Mathematical Alphanumeric Symbols`, `Latin Extended-G`, `Cyrillic Extended-D`, 
+   `Arabic Mathematical Alphabetic Symbols`, `Enclosed Alphanumeric Supplement`, `Enclosed Ideographic Supplement`, 
+   `Symbols for Legacy Computing`, `CJK Compatibility Ideographs Supplement`
 
-### 7. Singleton (starter → starter); decomposition starter combines forwards (1102)
+### 7. Singleton (starter → starter); decomposition starter combines forwards (1106)
 
    `Latin-1 Supplement`, `Latin Extended-A`, `Spacing Modifier Letters`, `Greek and Coptic`, `Phonetic Extensions`, 
    `Phonetic Extensions Supplement`, `Greek Extended`, `Superscripts and Subscripts`, `Letterlike Symbols`, 
    `Number Forms`, `Enclosed Alphanumerics`, `Latin Extended-C`, `Enclosed CJK Letters and Months`, `Latin Extended-D`, 
    `Arabic Presentation Forms-A`, `Small Form Variants`, `Arabic Presentation Forms-B`, 
    `Halfwidth and Fullwidth Forms`, `Latin Extended-F`, `Symbols for Legacy Computing Supplement`, 
-   `Mathematical Alphanumeric Symbols`, `Cyrillic Extended-D`, `Arabic Mathematical Alphabetic Symbols`, 
-   `Enclosed Alphanumeric Supplement`, `Enclosed Ideographic Supplement`
+   `Mathematical Alphanumeric Symbols`, `Latin Extended-G`, `Cyrillic Extended-D`, 
+   `Arabic Mathematical Alphabetic Symbols`, `Enclosed Alphanumeric Supplement`, `Enclosed Ideographic Supplement`
 
 ### 8. Pair (starter ←→ starter + nonstarter) (322)
 
@@ -103,19 +104,19 @@
 
    `Combining Diacritical Marks`
 
-### 17. Starter → starter + .. + starter (815)
+### 17. Starter → starter + .. + starter (816)
 
    `Latin-1 Supplement`, `Latin Extended-A`, `Armenian`, `Arabic`, `Thai`, `Lao`, `Tibetan`, 
    `Latin Extended Additional`, `General Punctuation`, `Number Forms`, `Mathematical Operators`, 
    `Enclosed Alphanumerics`, `Supplemental Mathematical Operators`, `Hiragana`, `Enclosed CJK Letters and Months`, 
    `CJK Compatibility`, `Alphabetic Presentation Forms`, `Arabic Presentation Forms-A`, `Vertical Forms`, 
-   `CJK Compatibility Forms`, `Enclosed Alphanumeric Supplement`, `Enclosed Ideographic Supplement`
+   `CJK Compatibility Forms`, `Kana Extended-A`, `Enclosed Alphanumeric Supplement`, `Enclosed Ideographic Supplement`
 
-### 18. Starter → starter + .. + starter — last precomposition starter combines forwards (277)
+### 18. Starter → starter + .. + starter — last precomposition starter combines forwards (280)
 
    `Latin Extended-A`, `Latin Extended-B`, `Currency Symbols`, `Letterlike Symbols`, `Number Forms`, 
    `Supplemental Mathematical Operators`, `Katakana`, `Enclosed CJK Letters and Months`, `CJK Compatibility`, 
-   `Alphabetic Presentation Forms`, `Arabic Presentation Forms-A`, `Arabic Presentation Forms-B`, 
+   `Alphabetic Presentation Forms`, `Arabic Presentation Forms-A`, `Arabic Presentation Forms-B`, `Kana Extended-A`, 
    `Enclosed Alphanumeric Supplement`, `Enclosed Ideographic Supplement`
 
 ### 19. Starter → starter + .. + starter — first decomposition starter combines backwards (8)

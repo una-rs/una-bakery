@@ -1,4 +1,4 @@
-use una_bakery::data;
+use una_bakery::data::ucd;
 
 macro_rules! unwrap {
     ($e: expr) => {
@@ -15,6 +15,7 @@ macro_rules! unwrap {
 fn main() {
     // let ucd = unwrap!(data::ucd());
 
-    let gb = unwrap!(data::grapheme_break_property());
-    let tests = unwrap!(data::grapheme_break_test());
+    // let gb = unwrap!(data::grapheme_break_property());
+    // let tests = unwrap!(data::grapheme_break_test());
+    // let props = unwrap!(data::derived_core_properties());
 }

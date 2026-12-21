@@ -4,7 +4,7 @@
 
 ----
 
-This crate is intended for parsing Unicode Standard data (current version — 17.0.0) and generating optimized data tables used in the normalization algorithm.
+This crate is intended for parsing Unicode Standard data (current version — 18.0.0) and generating optimized data tables used in the normalization algorithm.
 
 The library is auxiliary; the prepared data is used in the normalization crate [una-normalization](https://github.com/una-rs/una-normalization).
 

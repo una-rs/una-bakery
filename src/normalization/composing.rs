@@ -17,7 +17,7 @@ pub fn normalize(
     normalize_decomposed(&decomposed, unicode, compositions)
 }
 
-// Composing normalization.
+/// Composing normalization.
 pub fn normalize_decomposed(
     source: &[Codepoint],
     unicode: &UnicodeData,

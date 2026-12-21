@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::data::UCD;
+use crate::data::ucd::UCD;
 use crate::errors::TableError;
 use crate::normalization::*;
 

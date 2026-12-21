@@ -1,4 +1,6 @@
 use una_bakery::codepoint::Codepoint;
+use una_bakery::data::ucd::UCD;
+use una_bakery::data::ucd::normalization::NormalizationTests;
 use una_bakery::normalization::composing::normalize;
 use una_bakery::normalization::{Compositions, Decompositions, NormType};
 
@@ -22,10 +24,10 @@ macro_rules! check {
 
 #[test]
 fn ucd_composing_tests() {
-    let ucd = una_bakery::data::ucd().unwrap();
+    let ucd = UCD::new();
     let uni = &ucd.unicode;
 
-    let tests = una_bakery::data::normalization_test().unwrap();
+    let tests = NormalizationTests::parse();
 
     let canonical = Decompositions::generate(&ucd.unicode, NormType::Canonical);
     let compat = Decompositions::generate(&ucd.unicode, NormType::Compatibility);

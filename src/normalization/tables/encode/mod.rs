@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::ops::Range;
 
 use crate::codepoint::*;
-use crate::data::UCD;
+use crate::data::ucd::UCD;
 use crate::data::ucd::normalization::QCMap;
 use crate::normalization::*;
 

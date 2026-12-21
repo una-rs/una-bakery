@@ -1,4 +1,6 @@
-use crate::errors::UnknownPropertyValue;
+use std::fmt::Display;
+
+use crate::errors::PropertyValueError;
 
 /// Decomposition.
 /// Taken from the UCD: fifth field of UnicodeData.txt.
@@ -11,11 +13,13 @@ pub struct Decomposition {
 }
 
 impl TryFrom<&str> for Decomposition {
-    type Error = UnknownPropertyValue;
+    type Error = PropertyValueError;
 
     fn try_from(value: &str) -> Result<Self, Self::Error> {
         let (tag_string, decomposition_string) = match value.starts_with('<') {
-            true => value.split_once(' ').ok_or_else(|| value.to_string())?,
+            true => value
+                .split_once(' ')
+                .ok_or_else(|| PropertyValueError::new("decomposition", value))?,
             false => ("", value),
         };
 
@@ -75,7 +79,7 @@ pub enum DecompositionTag {
 }
 
 impl TryFrom<&str> for DecompositionTag {
-    type Error = UnknownPropertyValue;
+    type Error = PropertyValueError;
 
     #[inline]
     fn try_from(abbr: &str) -> Result<Self, Self::Error> {
@@ -96,7 +100,7 @@ impl TryFrom<&str> for DecompositionTag {
             "<square>" => Self::Square,
             "<fraction>" => Self::Fraction,
             "<compat>" => Self::Compat,
-            _ => return Err(abbr.to_string()),
+            _ => return Err(PropertyValueError::new("decomposition tag", abbr)),
         })
     }
 }
@@ -108,9 +112,9 @@ impl From<DecompositionTag> for u8 {
     }
 }
 
-impl core::fmt::Display for DecompositionTag {
+impl Display for DecompositionTag {
     #[inline]
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
         let value = match self {
             DecompositionTag::Font => "<font>",
             DecompositionTag::NoBreak => "<noBreak>",

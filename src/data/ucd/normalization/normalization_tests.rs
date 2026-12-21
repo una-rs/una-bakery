@@ -1,13 +1,13 @@
 use std::ops::Deref;
 
-use crate::errors::ParserError;
+use crate::data::UCD_NORMALIZATION_TESTS;
 
-const NAME: &str = "NormalizationTest.txt";
+const SOURCE: &str = "NormalizationTest.txt";
 
 /// NormalizationTest.txt from the UCD.
 ///
 /// https://www.unicode.org/reports/tr41/tr41-36.html#Tests15
-pub struct NormalizationTest(pub Vec<NormalizationTestEntry>);
+pub struct NormalizationTests(pub Vec<NormalizationTestEntry>);
 
 pub struct NormalizationTestEntry {
     pub name: String,
@@ -18,25 +18,15 @@ pub struct NormalizationTestEntry {
     pub c5: Vec<u32>,
 }
 
-impl Deref for NormalizationTest {
-    type Target = Vec<NormalizationTestEntry>;
-
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
-}
-
-impl NormalizationTest {
-    pub fn parse(source: &str) -> Result<Self, ParserError> {
+impl NormalizationTests {
+    pub fn parse() -> Self {
         let mut result: Vec<NormalizationTestEntry> = vec![];
 
-        for (i, line) in source.lines().enumerate() {
+        for (i, line) in UCD_NORMALIZATION_TESTS.lines().enumerate() {
+            #[rustfmt::skip]
             macro_rules! err {
                 () => {
-                    ParserError::InvalidSourceLine {
-                        source: NAME,
-                        line: i + 1,
-                    }
+                    panic!("Invalid source line: {}[{}]: {}", SOURCE, i + 1, line)
                 };
             }
 
@@ -44,7 +34,7 @@ impl NormalizationTest {
                 continue;
             }
 
-            let (codes, name) = line.split_once("; # ").ok_or_else(|| err!())?;
+            let (codes, name) = line.split_once("; # ").unwrap_or_else(|| err!());
 
             let row: Vec<&str> = codes.split(";").collect();
 
@@ -59,7 +49,7 @@ impl NormalizationTest {
                 let codes: Vec<&str> = col.split_ascii_whitespace().collect();
 
                 for code in codes {
-                    cols.push(u32::from_str_radix(code, 16).map_err(|_| err!())?)
+                    cols.push(u32::from_str_radix(code, 16).unwrap_or_else(|_| err!()))
                 }
 
                 values.push(cols);
@@ -75,6 +65,14 @@ impl NormalizationTest {
             })
         }
 
-        Ok(Self(result))
+        Self(result)
+    }
+}
+
+impl Deref for NormalizationTests {
+    type Target = Vec<NormalizationTestEntry>;
+
+    fn deref(&self) -> &Self::Target {
+        &self.0
     }
 }

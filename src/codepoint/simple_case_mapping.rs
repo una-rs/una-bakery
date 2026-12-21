@@ -1,4 +1,4 @@
-use crate::errors::UnknownPropertyValue;
+use crate::errors::PropertyValueError;
 
 /// Simple Uppercase/Lowercase/Titlecase Mapping.
 /// Taken from the UCD: fields 12, 13, and 14 of UnicodeData.txt.
@@ -15,7 +15,7 @@ pub enum SimpleCaseMapping {
 impl SimpleCaseMapping {}
 
 impl TryFrom<&str> for SimpleCaseMapping {
-    type Error = UnknownPropertyValue;
+    type Error = PropertyValueError;
 
     #[inline]
     fn try_from(value: &str) -> Result<Self, Self::Error> {
@@ -23,7 +23,7 @@ impl TryFrom<&str> for SimpleCaseMapping {
             true => Self::None,
             false => match u32::from_str_radix(value, 16) {
                 Ok(value) => Self::Some(value),
-                Err(_) => return Err(value.to_string()),
+                Err(_) => return Err(PropertyValueError::new("simple case mapping", value)),
             },
         })
     }

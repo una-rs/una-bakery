@@ -1,4 +1,4 @@
-use una_bakery::data;
+use una_bakery::data::ucd::UCD;
 use una_bakery::normalization::*;
 
 macro_rules! unwrap {
@@ -14,7 +14,7 @@ macro_rules! unwrap {
 }
 
 fn main() {
-    let ucd = unwrap!(data::ucd());
+    let ucd = UCD::new();
 
     let canonical_map = unwrap!(
         Classifier::new(

@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use crate::data::ucd::UnicodeData;
-use crate::errors::UnknownPropertyValue;
+use crate::errors::PropertyValueError;
 
 /// Canonical Combining Class, CCC.
 /// Taken from the UCD: third field of UnicodeData.txt.
@@ -79,10 +79,10 @@ macro_rules! from_into {
 from_into!(u8, u16, u32, u64, u128, i8, i16, i32, i64, i128);
 
 impl TryFrom<&str> for CanonicalCombiningClass {
-    type Error = UnknownPropertyValue;
+    type Error = PropertyValueError;
 
     fn try_from(value: &str) -> Result<Self, Self::Error> {
-        let num = value.parse::<u8>().map_err(|_| value.to_string())?;
+        let num = value.parse::<u8>().map_err(|_| PropertyValueError::new("CCC", value))?;
 
         Ok(CanonicalCombiningClass(num))
     }

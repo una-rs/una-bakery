@@ -1,13 +1,13 @@
 use std::collections::HashMap;
 
 use una_bakery::data::ucd::UnicodeData;
-use una_bakery::data::{UCD, ucd};
+use una_bakery::data::ucd::UCD;
 use una_bakery::normalization::{Classifier, LAST_DECOMPOSITION_CODEPOINT};
 use una_bakery::normalization::{DecompositionCase, NormType};
 
 #[test]
 fn check_starters_backwards_combining() {
-    let ucd = ucd().unwrap();
+    let ucd = UCD::new();
     let uni = &ucd.unicode;
 
     let (canonical_map, compat_map) = maps(&ucd);
@@ -47,7 +47,7 @@ fn check_starters_backwards_combining() {
 
 #[test]
 fn check_nonstarters_backwards_combining() {
-    let ucd = ucd().unwrap();
+    let ucd = UCD::new();
     let uni = &ucd.unicode;
 
     let (canonical_map, compat_map) = maps(&ucd);

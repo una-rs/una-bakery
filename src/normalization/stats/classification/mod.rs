@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::ops::RangeInclusive;
 
 use crate::codepoint::CodepointsBlock;
-use crate::data::UCD;
+use crate::data::ucd::UCD;
 use crate::normalization::*;
 
 mod cases;

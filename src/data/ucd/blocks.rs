@@ -1,9 +1,9 @@
 use std::collections::HashMap;
 
 use crate::codepoint::CodepointsBlock;
-use crate::errors::*;
+use crate::data::UCD_BLOCKS;
 
-const NAME: &str = "Blocks.txt";
+const SOURCE: &str = "Blocks.txt";
 
 /// Blocks.txt from the UCD.
 ///
@@ -13,45 +13,29 @@ const NAME: &str = "Blocks.txt";
 pub struct Blocks(HashMap<String, CodepointsBlock>);
 
 impl Blocks {
-    pub fn parse(source: &str) -> Result<Self, ParserError> {
+    pub fn parse() -> Self {
         let mut map = HashMap::new();
 
-        for (i, line) in source.lines().enumerate() {
+        for (i, line) in UCD_BLOCKS.lines().enumerate() {
+            #[rustfmt::skip]
             macro_rules! err {
-                (InvalidSourceLine) => {
-                    ParserError::InvalidSourceLine {
-                        source: NAME,
-                        line: i + 1,
-                    }
+                () => {
+                    panic!("Invalid source line: {}[{}]: {}", SOURCE, i + 1, line)
                 };
-                (InvalidPropertyValue, $prop:expr, $val:expr) => {
-                    ParserError::InvalidPropertyValue {
-                        source: NAME,
-                        line: i + 1,
-                        property: $prop,
-                        value: $val.to_string(),
-                    }
+                (prop: $prop: expr, $val: expr) => {
+                    panic!("Invalid property `{}` = \"{}\", {}[{}]: {}", $prop, $val, SOURCE, i + 1, line)
                 };
-                (KeyAlreadyExists, $key:expr) => {
-                    ParserError::KeyAlreadyExists {
-                        source: NAME,
-                        line: i + 1,
-                        key: $key,
-                    }
-                };
+                (key: $key: expr) => {
+                    panic!("Key already exists: \"{}\", {}[{}]: {}", $key, SOURCE, i + 1, line)
+                }
             }
 
             if line.is_empty() || line.starts_with('#') {
                 continue;
             }
 
-            let (range, name) = line
-                .split_once(';')
-                .ok_or_else(|| err!(InvalidSourceLine))?;
-
-            let (from, to) = range
-                .split_once("..")
-                .ok_or_else(|| err!(InvalidSourceLine))?;
+            let (range, name) = line.split_once(';').unwrap_or_else(|| err!());
+            let (from, to) = range.split_once("..").unwrap_or_else(|| err!());
 
             // When comparing block names, casing, whitespace, hyphens, and underbars are ignored.
             let key: String = name
@@ -62,13 +46,11 @@ impl Blocks {
 
             let name = name.trim();
 
-            let from = u32::from_str_radix(from, 16)
-                .map_err(|_| err!(InvalidPropertyValue, "from", from))?;
-            let to =
-                u32::from_str_radix(to, 16).map_err(|_| err!(InvalidPropertyValue, "to", to))?;
+            let from = u32::from_str_radix(from, 16).unwrap_or_else(|v| err!(prop: "from", v));
+            let to = u32::from_str_radix(to, 16).unwrap_or_else(|_| err!(prop: "to", to));
 
             if map.contains_key(&key) {
-                return Err(err!(KeyAlreadyExists, key));
+                err!(key: key);
             }
 
             map.insert(
@@ -81,7 +63,7 @@ impl Blocks {
             );
         }
 
-        Ok(Self(map))
+        Self(map)
     }
 
     pub fn get_by_codepoint(&self, code: u32) -> Option<CodepointsBlock> {
