@@ -8,6 +8,7 @@ mod numeric_type;
 mod simple_case_mapping;
 mod grapheme_break;
 mod derived_core;
+mod emoji_property;
 
 pub use bidi_class::*;
 pub use bidi_mirrored::*;
@@ -19,6 +20,7 @@ pub use numeric_type::*;
 pub use simple_case_mapping::*;
 pub use grapheme_break::*;
 pub use derived_core::*;
+pub use emoji_property::*;
 
 /// A Unicode code point.
 /// Source: UCD, UnicodeData.txt.
