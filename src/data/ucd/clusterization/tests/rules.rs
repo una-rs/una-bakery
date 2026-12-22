@@ -40,8 +40,8 @@ impl Display for GraphemeBreakRule {
 #[derive(Debug, PartialEq, Clone, Copy)]
 #[repr(u8)]
 pub enum GraphemeBreakTestRuleCode {
-    GB02,
-    GB03,
+    GB1,
+    GB2,
     GB3,
     GB4,
     GB5,
@@ -63,8 +63,8 @@ impl TryFrom<&str> for GraphemeBreakTestRuleCode {
 
     fn try_from(value: &str) -> Result<Self, Self::Error> {
         let rule = match value {
-            "0.2" => Self::GB02,
-            "0.3" => Self::GB03,
+            "1.0" => Self::GB1,
+            "2.0" => Self::GB2,
             "3.0" => Self::GB3,
             "4.0" => Self::GB4,
             "5.0" => Self::GB5,
@@ -89,8 +89,8 @@ impl TryFrom<&str> for GraphemeBreakTestRuleCode {
 impl Display for GraphemeBreakTestRuleCode {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
-            GraphemeBreakTestRuleCode::GB02 => "0.2",
-            GraphemeBreakTestRuleCode::GB03 => "0.3",
+            GraphemeBreakTestRuleCode::GB1 => "1.0",
+            GraphemeBreakTestRuleCode::GB2 => "2.0",
             GraphemeBreakTestRuleCode::GB3 => "3.0",
             GraphemeBreakTestRuleCode::GB4 => "4.0",
             GraphemeBreakTestRuleCode::GB5 => "5.0",

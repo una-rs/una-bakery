@@ -117,7 +117,7 @@ fn parse_description(
     let mut code = String::new();
     let mut desc = String::new();
     let mut rule = None;
-    let mut rule_code = GraphemeBreakTestRuleCode::GB02;
+    let mut rule_code = GraphemeBreakTestRuleCode::GB1;
 
     #[derive(Debug, Clone, Copy, PartialEq)]
     enum State {
@@ -184,7 +184,7 @@ fn parse_description(
         );
     };
 
-    if rule_code != GraphemeBreakTestRuleCode::GB03 {
+    if rule_code != GraphemeBreakTestRuleCode::GB2 {
         err!(prop: "code", rule_code);
     }
 

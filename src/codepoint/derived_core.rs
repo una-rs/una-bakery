@@ -1,3 +1,5 @@
+use std::fmt::Display;
+
 /// Derived core properties.
 ///
 /// UCD: DerivedCoreProperties.txt
@@ -38,3 +40,15 @@ pub enum InCB {
     Extend,
 }
 
+impl Display for InCB {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let value = match self {
+            InCB::None => "None",
+            InCB::Linker => "Linker",
+            InCB::Consonant => "Consonant",
+            InCB::Extend => "Extend",
+        };
+
+        write!(f, "{}", value)
+    }
+}

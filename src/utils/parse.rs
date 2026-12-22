@@ -6,9 +6,6 @@ pub fn parse_range(
 ) -> (u32, u32) {
     #[rustfmt::skip]
     macro_rules! err {
-        () => {
-            panic!("Invalid source line: {}[{}]: {}", SOURCE, line_number, line)
-        };
         (prop: $prop: expr, $val: expr) => {
             panic!("Invalid property `{}` = \"{}\", {}[{}]: {}", $prop, $val, source, line_number, line)
         };
@@ -16,7 +13,7 @@ pub fn parse_range(
 
     let range = range.trim();
 
-    let result = match range.split_once("..") {
+    match range.split_once("..") {
         Some((from, to)) => {
             let from =
                 u32::from_str_radix(from, 16).unwrap_or_else(|_| err!(prop: "code:from", from));
@@ -29,7 +26,5 @@ pub fn parse_range(
 
             (cp, cp)
         }
-    };
-
-    result
+    }
 }

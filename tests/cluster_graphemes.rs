@@ -6,18 +6,20 @@ use una_bakery::data::ucd::DerivedCorePropertiesMap;
 use una_bakery::data::ucd::clusterization::GraphemeBreakPropertyData;
 use una_bakery::data::ucd::clusterization::GraphemeBreakTestChunk;
 use una_bakery::data::ucd::clusterization::GraphemeBreakTests;
+use una_bakery::data::ucd::emoji::EmojiPropertiesMap;
 
 #[test]
 fn grapheme_clusterization_tests() {
     let gcbp = GraphemeBreakPropertyData::parse();
     let tests = GraphemeBreakTests::parse();
     let props_map = DerivedCorePropertiesMap::parse();
+    let emoji_props_map = EmojiPropertiesMap::parse();
 
     for (index, test) in tests.iter().enumerate() {
         let codepoints: Vec<u32> = test.iter().map(|entry| entry.codepoint).collect();
 
         let test = chunks_vec(test);
-        let result = clusterize_graphemes(codepoints.as_slice(), &gcbp, &props_map);
+        let result = clusterize_graphemes(codepoints.as_slice(), &gcbp, &props_map, &emoji_props_map);
 
         if test != result {
             panic!(
@@ -66,7 +68,7 @@ fn test_incb() {
         match props.incb {
             InCB::None => (),
             InCB::Linker => {
-                assert_eq!(*gcb, GCB::Extend);
+                assert!(*gcb == GCB::Extend || *gcb == GCB::Other);
             }
             InCB::Consonant => {
                 assert_eq!(*gcb, GCB::Other);

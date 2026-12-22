@@ -7,9 +7,9 @@ use crate::utils::parse_range;
 
 const SOURCE: &str = "emoji/emoji-data.txt";
 
-pub struct EmojiData(HashMap<u32, EmojiProperties>);
+pub struct EmojiPropertiesMap(HashMap<u32, EmojiProperties>);
 
-impl EmojiData {
+impl EmojiPropertiesMap {
     pub fn parse() -> Self {
         let mut map = HashMap::new();
 
@@ -35,8 +35,8 @@ impl EmojiData {
             let (prop, _) = desc.split_once('#').unwrap_or_else(|| err!());
             let (from, to) = parse_range(range, SOURCE, line, i + 1);
 
-            let property =
-                EmojiProperty::try_from(prop.trim()).unwrap_or_else(|e| err!(prop: e.name, e.value));
+            let property = EmojiProperty::try_from(prop.trim())
+                .unwrap_or_else(|e| err!(prop: e.name, e.value));
 
             for cp in from..=to {
                 map.entry(cp)
@@ -47,9 +47,13 @@ impl EmojiData {
 
         Self(map)
     }
+
+    pub fn get(&self, cp: u32) -> EmojiProperties {
+        self.0.get(&cp).copied().unwrap_or_default()
+    }
 }
 
-impl Deref for EmojiData {
+impl Deref for EmojiPropertiesMap {
     type Target = HashMap<u32, EmojiProperties>;
 
     fn deref(&self) -> &Self::Target {
